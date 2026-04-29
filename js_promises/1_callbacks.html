@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- callback function: Function that you passed into another function as an argument.
+     The main function than calls it later when its own work is done
+     
+     why use callbacks?
+     Without callback: Functions run immediately one after the other.
+     With callbacks: You can control when and how another function runs or is executed .
+     Callbacks are super useful whaen something takes time to complete like API calls or file operations (like waiting for files, databases)-->
+    <h1>Callbacks in JavaScript</h1>
+    <p id="output"></p>
+
+    <script>
+
+        // function saygoodbye(){
+        //     document.getElementById('output').innerText = "Goodbye";
+        //     console.log("Goodbye");
+        // }
+        // function sayhello(){
+        //     document.getElementById('output').innerText = "Hello";
+        //     console.log("Hello");
+        // }
+
+        // sayhello();
+        // saygoodbye(); runs after sayhello()
+
+        //saygoodbye();
+        //sayhello(); runs after saygoodbye()
+
+
+
+    function sayhello(callback){
+      console.log("Hello");
+      callback();
+    }
+
+    function saygoodbye(){
+        console.log("Goodbye");
+    }
+    sayhello(saygoodbye); // saygoodbye is passed as a callback to sayhello, it will run after sayhello is done executing
+
+    // </script>
+
+
+
+</body>
+</html>

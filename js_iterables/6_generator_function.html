@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Generator Functions</h2>
+    <button onclick="nextstep()">Next Step</button>
+    <p id="output">Click "Next step" to start preparing fruit salad</p>
+
+    <script>
+        // Define normal functon for different tasks.
+        function washFruits(){
+            return "Washing fruits...";
+        }
+        function cutFruits(){
+            return "Cutting fruits into pieces...";
+        }   
+        function serveFruits(){
+            return "serving the fruits salad...";
+        }
+// step 2: create a generator function
+        function* prepareFruitSalad(){
+            yield washFruits();
+            yield cutFruits();
+            yield serveFruits();
+            return "All steps done! Enjoy your fruit salad!";
+        }
+
+        // step 3: create an generator object
+        const fruitgenerator= prepareFruitSalad();
+
+        // step 4: function to show next step
+        function nextstep(){
+            const result=fruitgenerator.next();
+            document.getElementById("output").innerHTML=result.value;
+            console.log(result);
+        }
+ 
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!-- What is Async?
+ If you async before a function it always give you a promise.
+ Promise="I'll give you something " -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Async Example
+    </h2>
+    <div class="moon"></div>
+    <p id="demo"></p>
+
+    <script>
+        async function sayHello() {
+            return "Hello";            
+        }
+        console.log(sayHello()) // sayHello is an async function, it will return a promise that will be resolved with the value "Hello"
+        sayHello().then(function(value){
+            document.getElementById("demo").innerText = value; // when the promise is resolved, this function will be called with the resolved value "Hello"
+        });
+    </script>
+</body>
+</html>

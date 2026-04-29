@@ -1,0 +1,48 @@
+<!-- What is promise? 
+ A Promise is like a contract between you and javascript:
+ Producing code: the work being done
+ Consuming code: the work that needs the result.
+ 
+ A Promise can be in 3 states:
+ Pending: still working
+ Fullfilled: finished successfully
+ Rejected: failed (Reject called)-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Promises State</h2>
+    <p id="demo"></p>
+
+    <script>
+        function myDisplayer(some) {
+            document.getElementById("demo").innerText = some;
+        }
+        
+        //Create a promise
+        let myPromise=new Promise(function(myResolve, myReject){
+            let x=0;
+            if(x===1){
+                myResolve("Order Delivered");
+
+            }else{
+                myReject("Order Not Delivered");
+            }
+            console.log(myPromise);
+        
+
+            
+
+        });
+        myPromise.then(
+            function(value){myDisplayer(value);}, // if the promise is resolved, this function will be called with the resolved value
+            function(error){myDisplayer(error);}, // if the promise is rejected, this function will be called with the error message
+            console.log(myPromise)
+        );
+    </script>
+</body>
+</html>

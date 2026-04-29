@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Working with Maps in JavaScript</h2>
+    <p id="demo"></p>
+
+    <script>
+        const fruits = new Map([
+            ["apple", 500],
+            ["banana", 200],
+            ["orange", 300],
+            ["grape", 400],
+            ["apple", 600],
+            ["mango", 700]
+        ]);
+
+        let inventory="";
+        for(const [fruit, quantity]of fruits){
+            inventory+=`fruit: ${fruit}, quantity: ${quantity} pieces<br>`;
+
+        }
+
+        document.getElementById("demo").innerHTML=inventory;
+    </script>
+</body>
+</html>
